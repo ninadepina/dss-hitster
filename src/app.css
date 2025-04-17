@@ -17,6 +17,14 @@
 }
 
 :root {
-    --font-size: 1rem;
-    --font-size-large: 3rem;
+    --font-color: #131313;
+    --font-size: 1.25rem;
+    --font-size-large: 5rem;
+}
+/* prettier-ignore */
+h1, h2, h3, h4, h5, h6, p, span, button, a {
+    font-size: var(--font-size);
+    font-style: normal;
+    line-height: normal;
+    color: var(--font-color);
 }
