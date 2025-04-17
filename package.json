@@ -5,6 +5,7 @@
     "private": true,
     "scripts": {
         "start:dev": "vite dev --port 3000",
+        "host": "vite dev --host --port 2222",
         "build": "vite build",
         "preview": "vite preview",
         "lint": "prettier --plugin-search-dir . --check . && eslint .",
