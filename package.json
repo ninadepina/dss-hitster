@@ -1,0 +1,37 @@
+{
+    "name": "dss-hitster",
+    "version": "1.0.0",
+    "description": "Music game",
+    "private": true,
+    "scripts": {
+        "start:dev": "vite dev --port 3000",
+        "build": "vite build",
+        "preview": "vite preview",
+        "lint": "prettier --plugin-search-dir . --check . && eslint .",
+        "format": "prettier --plugin-search-dir . --write ."
+    },
+    "type": "module",
+    "repository": {
+        "type": "git",
+        "url": "git+ssh://git@github.com:ninadepina/dss-hitster.git"
+    },
+    "author": "Nina Vens",
+    "bugs": {
+        "url": "https://github.com/ninadepina/dss-hitster/issues"
+    },
+    "homepage": "https://github.com/ninadepina/dss-hitster#readme",
+    "devDependencies": {
+        "@sveltejs/adapter-auto": "^2.1.1",
+        "@sveltejs/kit": "^1.30.4",
+        "eslint": "^8.57.1",
+        "eslint-config-prettier": "^8.10.0",
+        "eslint-plugin-svelte": "^2.46.1",
+        "prettier": "^2.8.8",
+        "prettier-plugin-svelte": "^2.10.1",
+        "svelte": "^4.2.19",
+        "vite": "^4.5.13"
+    },
+    "dependencies": {
+        "axios": "^1.6.2"
+    }
+}
