@@ -19,10 +19,10 @@
 <style>
     main {
         max-width: 1440px;
-        height: 100svh;
+        min-height: 100svh;
         display: flex;
         justify-content: center;
-        padding: 0 1.875rem;
+        padding: 2.75rem 1.875rem 0 1.875rem;
         background-color: var(--color-white);
     }
     main.dark {

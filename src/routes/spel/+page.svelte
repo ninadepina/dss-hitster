@@ -9,7 +9,7 @@
     onMount(() => {});
 </script>
 
-<div>
+<div class="container--spel">
     <!-- <img
         src={spotifyCodeUrl}
         alt="Spotify Code for the track"
@@ -20,7 +20,7 @@
 </div>
 
 <style>
-    div {
+    div.container--spel {
         display: flex;
         justify-content: center;
         align-items: center;

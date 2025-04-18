@@ -27,6 +27,7 @@
         justify-content: center;
         padding: 0.875rem 1.875rem;
         background-color: var(--color-white);
+        z-index: 99;
     }
     header.dark {
         background-color: var(--color-navy);
@@ -49,9 +50,8 @@
         display: inline;
         position: relative;
         font-size: 0.875rem;
-        text-decoration: none;
     }
-    a::after {
+    nav a::after {
         content: '';
         position: absolute;
         z-index: -1;
@@ -63,9 +63,9 @@
         transition-property: width;
         transition: 0.3s ease-out;
     }
-    a:hover::after,
-    a:focus::after,
-    a.active::after {
+    nav a:hover::after,
+    nav a:focus::after,
+    nav a.active::after {
         left: 0;
         right: auto;
         width: 100%;
@@ -75,5 +75,11 @@
     }
     header.dark a::after {
         background-color: var(--color-white);
+    }
+
+    @media (min-width: 600px) {
+        nav {
+            gap: 2rem;
+        }
     }
 </style>
