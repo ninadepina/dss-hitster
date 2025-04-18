@@ -91,7 +91,6 @@
         font-weight: 700;
     }
     .song-title {
-        font-weight: 300;
         font-style: italic;
     }
 </style>

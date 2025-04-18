@@ -27,6 +27,7 @@
 /* prettier-ignore */
 h1, h2, h3, h4, h5, h6, p, span, button, a {
     font-size: var(--font-size);
+    font-weight: 300;
     font-style: normal;
     line-height: normal;
     color: var(--font-color);
