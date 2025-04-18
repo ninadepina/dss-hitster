@@ -1,23 +1,22 @@
 <script>
     let isFlipped = false;
     let showBack = false;
+    let cardBack;
 
-    function flipCard() {
+    const onTransitionEnd = () => {
+        showBack = false;
+        cardBack.removeEventListener('transitionend', onTransitionEnd);
+    };
+
+    const flipCard = () => {
         isFlipped = !isFlipped;
 
-        if (!isFlipped) {
-            // Wait for transition to end before hiding the back side
-            const onEnd = () => {
-                showBack = false;
-                cardBack.removeEventListener('transitionend', onEnd);
-            };
-            cardBack.addEventListener('transitionend', onEnd);
-        } else {
+        if (isFlipped) {
             showBack = true;
+        } else if (cardBack) {
+            cardBack.addEventListener('transitionend', onTransitionEnd);
         }
-    }
-
-    let cardBack;
+    };
 </script>
 
 <section

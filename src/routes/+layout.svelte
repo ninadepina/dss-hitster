@@ -12,7 +12,7 @@
     <Header />
 {/if}
 
-<main class:dark={$page.url.pathname === ('/')}>
+<main class:dark={$page.url.pathname === '/'}>
     <slot />
 </main>
 

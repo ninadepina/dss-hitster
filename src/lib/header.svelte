@@ -46,7 +46,7 @@
         gap: 1rem;
     }
 
-    a {
+    nav a {
         display: inline;
         position: relative;
         font-size: 0.875rem;

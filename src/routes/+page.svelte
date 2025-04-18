@@ -1,9 +1,3 @@
-<script>
-    import { onMount } from 'svelte';
-
-    onMount(() => {});
-</script>
-
 <div class="container--home">
     <div class="blur">
         <img src="/logo.svg" alt="" />
