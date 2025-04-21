@@ -4,6 +4,12 @@
     export let title;
     export let year;
     export let link;
+    export let resetFlip = false;
+
+    $: if (resetFlip) {
+        isFlipped = false;
+        showBack = false;
+    }
 
     let isFlipped = false;
     let showBack = false;
@@ -39,7 +45,7 @@
     <article class="card-side card-side--front">
         <img class="card-image" src={spotifyUrlImg} alt="Spotify code" />
     </article>
-    
+
     <article
         class="card-side card-side--back"
         class:show={showBack}

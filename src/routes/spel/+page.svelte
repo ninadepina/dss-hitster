@@ -4,13 +4,27 @@
 
     let currentCard = 0;
     const amountOfCards = songs.length;
+    let resetFlipTrigger = false;
+
+    const triggerReset = () => {
+        resetFlipTrigger = false;
+        requestAnimationFrame(() => {
+            resetFlipTrigger = true;
+        });
+    };
 
     const nextCard = () => {
-        if (currentCard < amountOfCards - 1) currentCard++;
+        if (currentCard < amountOfCards - 1) {
+            currentCard++;
+            triggerReset();
+        }
     };
 
     const prevCard = () => {
-        if (currentCard > 0) currentCard--;
+        if (currentCard > 0) {
+            currentCard--;
+            triggerReset();
+        }
     };
 </script>
 
@@ -26,6 +40,7 @@
             title={songs[currentCard].title}
             year={songs[currentCard].year}
             link={songs[currentCard].link}
+            resetFlip={resetFlipTrigger}
         />
     </div>
 
