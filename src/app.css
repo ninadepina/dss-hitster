@@ -40,3 +40,9 @@ a {
 .cell {
     display: block;
 }
+
+.ellipsis {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}

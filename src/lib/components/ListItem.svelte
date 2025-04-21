@@ -5,8 +5,8 @@
 </script>
 
 <div class="listRow">
-    <p class="cell listItem">{artist}</p>
-    <p class="cell listItem">{title}</p>
+    <p class="cell listItem ellipsis">{artist}</p>
+    <p class="cell listItem ellipsis">{title}</p>
     <p class="cell listItem">{year}</p>
 </div>
 
