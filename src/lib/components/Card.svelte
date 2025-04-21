@@ -43,6 +43,17 @@
     tabindex="0"
 >
     <article class="card-side card-side--front">
+        <div class="circle-stack">
+            <div class="circle circle--pink size-1" />
+            <div class="circle circle--blue size-2" />
+            <div class="circle circle--yellow size-3" />
+            <div class="circle circle--pink size-4" />
+            <div class="circle circle--purple size-5" />
+            <div class="circle circle--orange size-6" />
+            <div class="circle circle--blue size-7" />
+            <div class="circle circle--yellow size-8" />
+        </div>
+
         <img class="card-image" src={spotifyUrlImg} alt="Spotify code" />
     </article>
 
@@ -71,12 +82,16 @@
         position: absolute;
         width: 100%;
         height: 100%;
-        padding: 2rem;
         transition: 0.9s cubic-bezier(0.25, 0.8, 0.25, 1);
         backface-visibility: hidden;
     }
     .card-side--front {
-        background-color: blue;
+        display: grid;
+        grid-template-columns: 1fr;
+        justify-items: center;
+        align-items: center;
+        padding: 1rem;
+        background-color: var(--color-black);
     }
     .card-side--back {
         transform: rotateY(180deg);
@@ -85,6 +100,7 @@
         flex-direction: column;
         justify-content: space-between;
         align-items: center;
+        padding: 2rem;
         background-color: green;
     }
 
@@ -113,6 +129,76 @@
     }
 
     .card-image {
+        width: 85%;
+        z-index: 1;
+    }
+
+    .card-image,
+    .circle-stack {
+        grid-row-start: 1;
+        grid-column-start: 1;
+    }
+
+    .circle-stack {
+        position: relative;
         width: 100%;
+        padding-top: 100%;
+    }
+
+    .circle {
+        position: absolute;
+        border-radius: 50%;
+        border: 3px solid var(--color-white);
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+    .circle--yellow {
+        border-color: #e2ef61;
+    }
+    .circle--orange {
+        border-color: #f88d4f;
+    }
+    .circle--pink {
+        border-color: #ec5a97;
+    }
+    .circle--purple {
+        border-color: #863fa5;
+    }
+    .circle--blue {
+        border-color: #4b90c7;
+    }
+
+    .size-1 {
+        width: 100%;
+        height: 100%;
+    }
+    .size-2 {
+        width: 92.5%;
+        height: 92.5%;
+    }
+    .size-3 {
+        width: 85%;
+        height: 85%;
+    }
+    .size-4 {
+        width: 77.5%;
+        height: 77.5%;
+    }
+    .size-5 {
+        width: 70%;
+        height: 70%;
+    }
+    .size-6 {
+        width: 62.5%;
+        height: 62.5%;
+    }
+    .size-7 {
+        width: 55%;
+        height: 55%;
+    }
+    .size-8 {
+        width: 47.5%;
+        height: 47.5%;
     }
 </style>
