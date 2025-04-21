@@ -20,7 +20,7 @@
     --color-white: #ffffff;
     --color-black: #131313;
     --color-navy: #05161c;
-    
+
     --font-color: var(--color-black);
     --font-size: 1.25rem;
     --font-size-large: 5rem;
@@ -33,6 +33,13 @@ h1, h2, h3, h4, h5, h6, p, span, button, a {
     line-height: normal;
     color: var(--font-color);
 }
+h1 {
+    font-size: 1rem;
+}
 a {
     text-decoration: none;
+}
+
+.cell {
+    display: block;
 }

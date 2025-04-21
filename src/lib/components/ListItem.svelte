@@ -4,22 +4,20 @@
     export let year;
 </script>
 
-<section class="listItem">
-    <p>{artist}</p>
-    <p>{title}</p>
-    <p>{year}</p>
-</section>
+<div class="listRow">
+    <p class="cell listItem">{artist}</p>
+    <p class="cell listItem">{title}</p>
+    <p class="cell listItem">{year}</p>
+</div>
 
 <style>
-    .listItem {
-        display: grid;
-        grid-template-columns: 1fr 1fr auto;
-        gap: 0.5rem;
-        padding: 0.5rem;
-        border-bottom: 1px solid var(--color-black);
+    .listRow {
+        display: contents;
     }
 
-    .listItem p {
+    .listItem {
+        padding: 0.5rem;
         font-size: 0.75rem;
+        border-bottom: 1px solid var(--color-black);
     }
 </style>
