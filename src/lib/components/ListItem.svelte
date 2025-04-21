@@ -18,6 +18,6 @@
     .listItem {
         padding: 0.5rem;
         font-size: 0.75rem;
-        border-bottom: 1px solid var(--color-black);
+        border-bottom: 1px solid #00000050;
     }
 </style>

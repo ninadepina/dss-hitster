@@ -40,6 +40,7 @@
         margin-block: 0.875rem;
         padding-block: 0.375rem;
         padding-inline: calc(0.5rem - 1px);
+        font-size: 1rem;
         border: 1px solid var(--color-black);
     }
     .searchbar::placeholder {
