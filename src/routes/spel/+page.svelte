@@ -2,24 +2,42 @@
     import { songs } from '$lib/data/songs';
     import Card from '$lib/components/Card.svelte';
 
+    let currentCard = 0;
     const amountOfCards = songs.length;
+
+    const nextCard = () => {
+        if (currentCard < amountOfCards - 1) currentCard++;
+    };
+
+    const prevCard = () => {
+        if (currentCard > 0) currentCard--;
+    };
 </script>
 
 <div class="container--spel">
     <div class="action-wrapper">
         <a href="/" class="action">beëindigen</a>
-        <span class="action">1/{amountOfCards}</span>
+        <span class="action">{currentCard + 1}/{amountOfCards}</span>
     </div>
 
     <div class="card-wrapper">
-        {#each songs as { artist, title, year, link }, index}
-            <Card { artist } { title } { year } { link } />
-        {/each}
+        <Card
+            artist={songs[currentCard].artist}
+            title={songs[currentCard].title}
+            year={songs[currentCard].year}
+            link={songs[currentCard].link}
+        />
     </div>
 
     <div class="action-wrapper">
-        <a href="/" class="action">vorige</a>
-        <a href="/" class="action">volgende</a>
+        <button class="action" on:click={prevCard} disabled={currentCard === 0}
+            >vorige</button
+        >
+        <button
+            class="action"
+            on:click={nextCard}
+            disabled={currentCard === amountOfCards - 1}>volgende</button
+        >
     </div>
 </div>
 
@@ -37,7 +55,10 @@
         width: 100%;
     }
 
-    a.action {
+    a.action,
+    button.action {
+        background-color: transparent;
+        border: none;
         text-decoration: underline;
         text-underline-offset: 0.2rem;
         text-decoration-thickness: 1px;

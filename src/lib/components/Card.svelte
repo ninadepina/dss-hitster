@@ -37,8 +37,9 @@
     tabindex="0"
 >
     <article class="card-side card-side--front">
-        <img class="card-image" src={spotifyUrlImg} alt="Spotify album cover" />
+        <img class="card-image" src={spotifyUrlImg} alt="Spotify code" />
     </article>
+    
     <article
         class="card-side card-side--back"
         class:show={showBack}
