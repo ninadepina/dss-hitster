@@ -17,12 +17,13 @@
 }
 
 :root {
-    --font-color: #131313;
+    --color-white: #ffffff;
+    --color-black: #131313;
+    --color-navy: #05161c;
+    
+    --font-color: var(--color-black);
     --font-size: 1.25rem;
     --font-size-large: 5rem;
-
-    --color-white: #ffffff;
-    --color-navy: #05161c;
 }
 /* prettier-ignore */
 h1, h2, h3, h4, h5, h6, p, span, button, a {
