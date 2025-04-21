@@ -1,7 +1,16 @@
 <script>
+    import { getSpotifyCode } from '$lib/utils/getSpotifyCode';
+    export let artist;
+    export let title;
+    export let year;
+    export let link;
+
     let isFlipped = false;
     let showBack = false;
     let cardBack;
+
+    const trackId = getSpotifyCode(link);
+    const spotifyUrlImg = `https://scannables.scdn.co/uri/plain/jpeg/ffffff/black/640/spotify:track:${trackId}`;
 
     const onTransitionEnd = () => {
         showBack = false;
@@ -28,16 +37,16 @@
     tabindex="0"
 >
     <article class="card-side card-side--front">
-        <p>hi</p>
+        <img class="card-image" src={spotifyUrlImg} alt="Spotify album cover" />
     </article>
     <article
         class="card-side card-side--back"
         class:show={showBack}
         bind:this={cardBack}
     >
-        <p class="song-artist">Ariana Grande</p>
-        <p class="song-year">2024</p>
-        <p class="song-title">we can't be friends</p>
+        <p class="song-artist">{artist}</p>
+        <p class="song-year">{year}</p>
+        <p class="song-title">{title}</p>
     </article>
 </section>
 
@@ -82,6 +91,9 @@
         visibility: visible;
     }
 
+    .card-side--back p {
+        text-align: center;
+    }
     .song-artist {
         font-weight: 500;
     }
@@ -91,5 +103,9 @@
     }
     .song-title {
         font-style: italic;
+    }
+
+    .card-image {
+        width: 100%;
     }
 </style>
