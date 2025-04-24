@@ -1,6 +1,10 @@
 <script>
-    import { songs } from '$lib/data/songs';
+    import { songs as songArray } from '$lib/data/songs';
     import Card from '$lib/components/Card.svelte';
+
+    const songs = songArray.filter((song) =>
+        Object.values(song).every((value) => value !== '')
+    );
 
     let currentCard = 0;
     const amountOfCards = songs.length;
@@ -31,7 +35,7 @@
 <div class="container--spel">
     <div class="action-wrapper">
         <a href="/" class="action">beëindigen</a>
-        <span class="action">{currentCard + 1}/{amountOfCards}</span>
+        <span class="action">{currentCard + 1} / {amountOfCards}</span>
     </div>
 
     <div class="card-wrapper">
