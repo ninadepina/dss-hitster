@@ -115,6 +115,7 @@
     }
 
     .card-side--back p {
+        width: 100%;
         text-align: center;
     }
     .song-artist {

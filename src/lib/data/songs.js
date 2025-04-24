@@ -1,6 +1,6 @@
 export const songs = [
     {
-        title: "Stukje van mij",
+        title: "Stukje Van Mij",
         artist: "MEAU",
         year: "2024",
         person: "Simay",
@@ -49,7 +49,7 @@ export const songs = [
         link: "https://open.spotify.com/track/4p9SEcp2k72lytt8xctZ7T?si=268d59d063f84b6f"
     },
     {
-        title: "Another Brick in the Wall, Pt. 2",
+        title: "Another Brick in the Wall, Pt.2",
         artist: "Pink Floyd",
         year: "1979",
         person: "Isa",
@@ -65,7 +65,7 @@ export const songs = [
     {
         title: "Signed, Sealed, Delivered (I'm Yours)",
         artist: "Craig David",
-        year: "2019",
+        year: "2010",
         person: "Zoë",
         link: "https://open.spotify.com/track/7GZr3FncVQRQuY1najc5nC?si=5a219056586d4f45"
     },
@@ -147,7 +147,7 @@ export const songs = [
         link: "https://open.spotify.com/track/14dDvp4EA4E3QLruknbMin?si=2a1a4b7643754309"
     },
     {
-        title: "Islands In The Stream",
+        title: "Islands in the Stream",
         artist: "Dolly Parton, Kenny Rogers",
         year: "1983",
         person: "Marina & Katie",
@@ -204,7 +204,7 @@ export const songs = [
     },
     {
         title: "Dreams",
-        artist: "Fleedwood mac",
+        artist: "Fleetwood Mac",
         year: "1977",
         person: "Nino",
         link: "https://open.spotify.com/track/1lbXEepatjRVjoG8pZMtdp?si=d2a4d60f089b489a"
@@ -225,7 +225,7 @@ export const songs = [
     },
     {
         title: "Birds",
-        artist: "Chef's Special",
+        artist: "Chef'Special",
         year: "2011",
         person: "Nienke",
         link: "https://open.spotify.com/track/6bwKztAxzgjIqvhcqFRUpB?si=8103d016952f440e"
@@ -267,7 +267,7 @@ export const songs = [
     },
     {
         title: "Know Who You Are",
-        artist: "Pharrel Williams, Alicia Keys",
+        artist: "Pharrell Williams, Alicia Keys",
         year: "2014",
         person: "Duncan",
         link: "https://open.spotify.com/track/3dhFRC4YORTaOlRhB9f8Ys?si=4abc7a228eec42db"
@@ -358,7 +358,7 @@ export const songs = [
     },
     {
         title: "Kalbimsin (Remix)",
-        artist: "Ciglin Dondurmaci",
+        artist: "Çiglin Dondurmaci",
         year: "2021",
         person: "Anouk",
         link: "https://open.spotify.com/track/7u6TMFOfUxBS8Z4aMN45vO?si=e872120a2f144a36"
@@ -393,7 +393,7 @@ export const songs = [
     },
     {
         title: "Sin Tiempo Para Bailar",
-        artist: "Iñigo Quintero, Javi Chapela",
+        artist: "iñigo quintero, Javi Chapela",
         year: "2023",
         person: "Jasmijn",
         link: "https://open.spotify.com/track/0VqPLtmPr3UdQlQyCoGDgz?si=35351d2445d54cf2"
@@ -508,7 +508,7 @@ export const songs = [
         artist: "Mr. Vegas",
         year: "1998",
         person: "Moïse",
-        link: "https://open.spotify.com/track/1mTEDYrH2BGlVA8FuXegji?si=ab1a5d076220471b"
+        link: "https://open.spotify.com/track/1mTEDYrH2BGlVA8FuXegji?si=95471c53f3f7487a"
     },
     {
         title: "Never Be Like You",
@@ -560,8 +560,8 @@ export const songs = [
         link: "https://open.spotify.com/track/2mdEsXPu8ZmkHRRtAdC09e?si=482439875ce1411e"
     },
     {
-        title: "Three litte birds",
-        artist: "Bob Marley, the Wailers",
+        title: "Three little birds",
+        artist: "Bob Marley & The Wailers",
         year: "1980",
         person: "Chailyn",
         link: "https://open.spotify.com/track/7vggqxNKwd6xdRoYS0pQtM?si=da8f3a105a534aec"
@@ -595,7 +595,7 @@ export const songs = [
         link: "https://open.spotify.com/track/7pF5SrBs97tPSPhPHBLNQz?si=c38798b396c64cc9"
     },
     {
-        title: "Mijn schuld",
+        title: "Mijn Schuld",
         artist: "Bokoesam",
         year: "2018",
         person: "Roos",
@@ -604,7 +604,7 @@ export const songs = [
     {
         title: "Blijven rijden",
         artist: "MEAU",
-        year: "2023",
+        year: "2022",
         person: "Noa",
         link: "https://open.spotify.com/track/0mQJSaRQzKClGZXyORNy6U?si=255bc618bad549ee"
     },
@@ -665,7 +665,7 @@ export const songs = [
         link: "https://open.spotify.com/track/2M9ULmQwTaTGmAdXaXpfz5?si=272d3fe105934294"
     },
     {
-        title: "Rock With You",
+        title: "Rock with You",
         artist: "Michael Jackson",
         year: "1979",
         person: "Rachel",
@@ -715,7 +715,7 @@ export const songs = [
     },
     {
         title: "In your arms",
-        artist: "Chef''Special",
+        artist: "Chef'Special",
         year: "2014",
         person: "Wies",
         link: "https://open.spotify.com/track/3wJmcmAh2YAfDSKQR8o1XS?si=9d1d96a89e96494e"
@@ -749,14 +749,14 @@ export const songs = [
         link: "https://open.spotify.com/track/1ulgMAx95xb3N33SMklfG3?si=c3c3f97eee1544b6"
     },
     {
-        title: "Stop the Time",
+        title: "Stop The Time",
         artist: "Mainstreet",
         year: "2013",
         person: "Bente",
         link: "https://open.spotify.com/track/6hCuiNask9HlBEe978eOa7?si=0af75e159a08473c"
     },
     {
-        title: "Wavin' flag",
+        title: "Wavin' Flag",
         artist: "K'NAAN",
         year: "2010",
         person: "Bente",
@@ -778,7 +778,7 @@ export const songs = [
     },
     {
         title: "Pour un flirt",
-        artist: "Michael Delpech",
+        artist: "Michel Delpech",
         year: "1971",
         person: "Pascalle",
         link: "https://open.spotify.com/track/0RDUfBXGq7lhBAqlyu0UAy?si=ddc2d4ec73114b40"
@@ -851,7 +851,7 @@ export const songs = [
         artist: "Las Ketchup",
         year: "2002",
         person: "Jacintha",
-        link: "https://open.spotify.com/track/6UEfyhyfhYQsyipxOd95Ie?si=ce13a005739d4720"
+        link: "https://open.spotify.com/track/0aGKNekx2JAxGzza802fnC?si=c35b668c5d344061"
     },
     {
         title: "I Don't Want to Talk About It",
@@ -917,11 +917,11 @@ export const songs = [
         link: ""
     },
     {
-        title: "we can't be friends (wait for your love)",
-        artist: "Ariana Grande",
+        title: "SOS",
+        artist: "Kevin, Idaly",
         year: "2024",
         person: "Nina",
-        link: "https://open.spotify.com/track/46kspZSY3aKmwQe7O77fCC?si=1c278c0d2f4b45ae"
+        link: "https://open.spotify.com/track/2usgKLp2V6HTqOXh9rlETr?si=6bba0e08367447ac"
     },
     {
         title: "In Ons Geloven",
