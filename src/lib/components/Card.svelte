@@ -15,8 +15,8 @@
     let showBack = false;
     let cardBack;
 
-    const trackId = getSpotifyCode(link);
-    const spotifyUrlImg = `https://scannables.scdn.co/uri/plain/jpeg/ffffff/black/640/spotify:track:${trackId}`;
+    $: trackId = getSpotifyCode(link);
+    $: spotifyUrlImg = `https://scannables.scdn.co/uri/plain/jpeg/ffffff/black/640/spotify:track:${trackId}`;
 
     const onTransitionEnd = () => {
         showBack = false;

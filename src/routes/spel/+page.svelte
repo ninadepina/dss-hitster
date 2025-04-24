@@ -10,13 +10,14 @@
 
     onMount(() => {
         const gameStarted = localStorage.getItem('gameStarted');
-        if (!gameStarted) {
+        if (!gameStarted || gameStarted !== 'true') {
             window.location.href = '/';
             return;
         }
 
         songs = JSON.parse(localStorage.getItem('songs') || '[]');
-        currentCard = parseInt(localStorage.getItem('currentCard') || '0');
+        const storedCard = parseInt(localStorage.getItem('currentCard'));
+        currentCard = isNaN(storedCard) || storedCard < 0 ? 0 : storedCard;
         amountOfCards = songs.length;
         dataLoaded = true;
     });
@@ -35,7 +36,7 @@
             setTimeout(() => {
                 currentCard++;
                 localStorage.setItem('currentCard', currentCard);
-            }, 500);
+            }, 250);
         }
     };
 
@@ -46,12 +47,12 @@
             setTimeout(() => {
                 currentCard--;
                 localStorage.setItem('currentCard', currentCard);
-            }, 500);
+            }, 250);
         }
     };
 
     const endGame = () => {
-        localStorage.removeItem('gameStarted');
+        localStorage.setItem('gameStarted', 'false');
         localStorage.removeItem('songs');
         localStorage.removeItem('currentCard');
         window.location.href = '/';
@@ -96,6 +97,7 @@
         grid-template-rows: auto 1fr auto;
         width: 100%;
         padding-bottom: 2.75rem;
+        user-select: none;
     }
 
     .action-wrapper {
