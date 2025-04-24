@@ -30,17 +30,23 @@
 
     const nextCard = () => {
         if (currentCard < amountOfCards - 1) {
-            currentCard++;
-            localStorage.setItem('currentCard', currentCard);
             triggerReset();
+
+            setTimeout(() => {
+                currentCard++;
+                localStorage.setItem('currentCard', currentCard);
+            }, 500);
         }
     };
 
     const prevCard = () => {
         if (currentCard > 0) {
-            currentCard--;
-            localStorage.setItem('currentCard', currentCard);
             triggerReset();
+
+            setTimeout(() => {
+                currentCard--;
+                localStorage.setItem('currentCard', currentCard);
+            }, 500);
         }
     };
 
