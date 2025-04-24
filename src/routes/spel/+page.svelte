@@ -1,14 +1,25 @@
 <script>
-    import { songs as songArray } from '$lib/data/songs';
+    import { onMount } from 'svelte';
     import Card from '$lib/components/Card.svelte';
 
-    const songs = songArray.filter((song) =>
-        Object.values(song).every((value) => value !== '')
-    );
-
+    let songs = [];
     let currentCard = 0;
-    const amountOfCards = songs.length;
+    let amountOfCards = 0;
     let resetFlipTrigger = false;
+    let dataLoaded = false;
+
+    onMount(() => {
+        const gameStarted = localStorage.getItem('gameStarted');
+        if (!gameStarted) {
+            window.location.href = '/';
+            return;
+        }
+
+        songs = JSON.parse(localStorage.getItem('songs') || '[]');
+        currentCard = parseInt(localStorage.getItem('currentCard') || '0');
+        amountOfCards = songs.length;
+        dataLoaded = true;
+    });
 
     const triggerReset = () => {
         resetFlipTrigger = false;
@@ -20,6 +31,7 @@
     const nextCard = () => {
         if (currentCard < amountOfCards - 1) {
             currentCard++;
+            localStorage.setItem('currentCard', currentCard);
             triggerReset();
         }
     };
@@ -27,38 +39,50 @@
     const prevCard = () => {
         if (currentCard > 0) {
             currentCard--;
+            localStorage.setItem('currentCard', currentCard);
             triggerReset();
         }
     };
+
+    const endGame = () => {
+        localStorage.removeItem('gameStarted');
+        localStorage.removeItem('songs');
+        localStorage.removeItem('currentCard');
+        window.location.href = '/';
+    };
 </script>
 
-<div class="container--spel">
-    <div class="action-wrapper">
-        <a href="/" class="action">beëindigen</a>
-        <span class="action">{currentCard + 1} / {amountOfCards}</span>
-    </div>
+{#if dataLoaded}
+    <div class="container--spel">
+        <div class="action-wrapper">
+            <button class="action" on:click={endGame}>beëindigen</button>
+            <span class="action">{currentCard + 1} / {amountOfCards}</span>
+        </div>
 
-    <div class="card-wrapper">
-        <Card
-            artist={songs[currentCard].artist}
-            title={songs[currentCard].title}
-            year={songs[currentCard].year}
-            link={songs[currentCard].link}
-            resetFlip={resetFlipTrigger}
-        />
-    </div>
+        <div class="card-wrapper">
+            <Card
+                artist={songs[currentCard]?.artist}
+                title={songs[currentCard]?.title}
+                year={songs[currentCard]?.year}
+                link={songs[currentCard]?.link}
+                resetFlip={resetFlipTrigger}
+            />
+        </div>
 
-    <div class="action-wrapper">
-        <button class="action" on:click={prevCard} disabled={currentCard === 0}
-            >vorige</button
-        >
-        <button
-            class="action"
-            on:click={nextCard}
-            disabled={currentCard === amountOfCards - 1}>volgende</button
-        >
+        <div class="action-wrapper">
+            <button
+                class="action"
+                on:click={prevCard}
+                disabled={currentCard === 0}>vorige</button
+            >
+            <button
+                class="action"
+                on:click={nextCard}
+                disabled={currentCard === amountOfCards - 1}>volgende</button
+            >
+        </div>
     </div>
-</div>
+{/if}
 
 <style>
     div.container--spel {
@@ -74,7 +98,6 @@
         width: 100%;
     }
 
-    a.action,
     button.action {
         background-color: transparent;
         border: none;
