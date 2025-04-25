@@ -75,6 +75,7 @@
         height: 20rem;
         aspect-ratio: 1/1;
         perspective: 150rem;
+        margin-inline: auto;
         cursor: pointer;
     }
 

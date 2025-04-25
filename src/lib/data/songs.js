@@ -875,46 +875,25 @@ export const songs = [
         link: "https://open.spotify.com/track/6cMVopr4k5Fexl6zjB2EDr?si=b8ece991df024a21"
     },
     {
-        title: "",
-        artist: "",
-        year: "",
+        title: "Gettin' Jiggy Wit It",
+        artist: "Will Smith",
+        year: "1997",
         person: "Quinty",
-        link: ""
+        link: "https://open.spotify.com/track/0weAUscowxeqDtpCgtbpgp?si=e24c70fda3704eff"
     },
     {
-        title: "",
-        artist: "",
-        year: "",
+        title: "Don’t Stop the Music",
+        artist: "Jamie Cullum",
+        year: "2009",
         person: "Quinty",
-        link: ""
+        link: "https://open.spotify.com/track/7hMPR0V7cC0hln0SN2afLL?si=a0c7834380fc4920"
     },
     {
-        title: "",
-        artist: "",
-        year: "",
+        title: "Vegas Girl",
+        artist: "Conor Maynard",
+        year: "2012",
         person: "Quinty",
-        link: ""
-    },
-    {
-        title: "",
-        artist: "",
-        year: "",
-        person: "Fanya",
-        link: ""
-    },
-    {
-        title: "",
-        artist: "",
-        year: "",
-        person: "Fanya",
-        link: ""
-    },
-    {
-        title: "",
-        artist: "",
-        year: "",
-        person: "Fanya",
-        link: ""
+        link: "https://open.spotify.com/track/5ZfXuDkKt0Eg8HkrAwQydp?si=c0fd9c08358a4daa"
     },
     {
         title: "SOS",
@@ -959,66 +938,45 @@ export const songs = [
         link: "https://open.spotify.com/track/6EXi6ZqTITKGtVBKqbphjL?si=1c6b3b6b1ccd497c"
     },
     {
-        title: "",
-        artist: "",
-        year: "",
+        title: "Boom Boom Pow",
+        artist: "Black Eyed Peas",
+        year: "2009",
         person: "Martin",
-        link: ""
+        link: "https://open.spotify.com/track/3oDFtOhcN08qeDPAK6MEQG?si=e9277c5237034237"
     },
     {
-        title: "",
-        artist: "",
-        year: "",
+        title: "Sweet Dreams (Are Made of This)",
+        artist: "Eurythmics, Annie Lennox, Dave Stewart",
+        year: "1983",
         person: "Martin",
-        link: ""
+        link: "https://open.spotify.com/track/6zIfdCmmhPCX0cMquBsC37?si=133d0ead6c3e4e3e"
     },
     {
-        title: "",
-        artist: "",
-        year: "",
+        title: "Thunderstruck",
+        artist: "AC/DC",
+        year: "1990",
         person: "Martin",
-        link: ""
+        link: "https://open.spotify.com/track/57bgtoPSgt236HzfBOd8kj?si=410590389ae741ab"
     },
     {
-        title: "",
-        artist: "",
-        year: "",
+        title: "Fight for This Love",
+        artist: "Cheryl",
+        year: "2010",
         person: "Luna ",
-        link: ""
+        link: "https://open.spotify.com/track/33IQnmtJYjCcrvUUMQgi80?si=a7668e074a224f32"
     },
     {
-        title: "",
-        artist: "",
-        year: "",
+        title: "Eva",
+        artist: "Martijn Lakemeier, Lucas Hamming",
+        year: "2009",
         person: "Luna",
-        link: ""
+        link: "https://open.spotify.com/track/58l8aVq68g4j4t35WcMUc6?si=35e59ad4d22d4c17"
     },
     {
-        title: "",
-        artist: "",
-        year: "",
+        title: "Where Is the Love?",
+        artist: "Black Eyed Peas",
+        year: "2003",
         person: "Luna",
-        link: ""
-    },
-    {
-        title: "",
-        artist: "",
-        year: "",
-        person: "Priscilla",
-        link: ""
-    },
-    {
-        title: "",
-        artist: "",
-        year: "",
-        person: "Priscilla",
-        link: ""
-    },
-    {
-        title: "",
-        artist: "",
-        year: "",
-        person: "Priscilla",
-        link: ""
+        link: "https://open.spotify.com/track/0xmjwnQ3FNE6HuWCt2nHdZ?si=aa1bca25fda34f7b"
     }
 ];

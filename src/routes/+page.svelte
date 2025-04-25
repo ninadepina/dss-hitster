@@ -41,10 +41,10 @@
         max-width: 24rem;
         height: 100%;
         display: grid;
-
         grid-template-rows: 1fr 1fr auto;
         justify-items: center;
         align-self: center;
+        user-select: none;
     }
 
     .container--home img {
