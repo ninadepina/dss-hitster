@@ -12,7 +12,10 @@
     <Header />
 {/if}
 
-<main class:dark={$page.url.pathname === '/'}>
+<main
+    class:navy={$page.url.pathname === '/'}
+    class:black={$page.url.pathname === '/spel'}
+>
     <slot />
 </main>
 
@@ -24,8 +27,29 @@
         justify-content: center;
         padding: 2.75rem 1.875rem 0 1.875rem;
         background-color: var(--color-white);
+        transition: box-shadow 0.9s cubic-bezier(0.25, 0.8, 0.25, 1);
+
     }
-    main.dark {
+    main.black {
+        background-color: var(--color-black);
+    }
+    main.navy {
         background-color: var(--color-navy);
+    }
+
+    main:has(.card--artiest) {
+        box-shadow: 0px 0px 50px 0px var(--color-artiest) inset;
+    }
+    main:has(.card--titel) {
+        box-shadow: 0px 0px 50px 0px var(--color-titel) inset;
+    }
+    main:has(.card--jaartal-exact) {
+        box-shadow: 0px 0px 50px 0px var(--color-jaartal-exact) inset;
+    }
+    main:has(.card--jaartal-ongeveer) {
+        box-shadow: 0px 0px 50px 0px var(--color-jaartal-ongeveer) inset;
+    }
+    main:has(.card--decennium) {
+        box-shadow: 0px 0px 50px 0px var(--color-decennium) inset;
     }
 </style>

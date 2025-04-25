@@ -4,6 +4,7 @@
     export let title;
     export let year;
     export let link;
+    export let option;
     export let resetFlip = false;
 
     $: if (resetFlip) {
@@ -14,6 +15,12 @@
     let isFlipped = false;
     let showBack = false;
     let cardBack;
+    let selectedOption;
+    // prettier-ignore
+    $: selectedOption = 
+        option === 'random' 
+        ? ['jaartal-exact', 'jaartal-ongeveer', 'titel', 'artiest', 'decennium'][Math.floor(Math.random() * 5)] 
+        : option || ['jaartal-exact', 'jaartal-ongeveer', 'titel', 'artiest', 'decennium'][Math.floor(Math.random() * 5)];
 
     $: trackId = getSpotifyCode(link);
     $: spotifyUrlImg = `https://scannables.scdn.co/uri/plain/jpeg/ffffff/black/640/spotify:track:${trackId}`;
@@ -35,7 +42,7 @@
 </script>
 
 <section
-    class="card"
+    class={`card card--${selectedOption || 'card--titel'}`}
     class:rotate={isFlipped}
     on:click={flipCard}
     on:keydown={(e) => e.key === 'Enter' && flipCard()}
@@ -58,7 +65,7 @@
     </article>
 
     <article
-        class="card-side card-side--back"
+        class={`card-side card-side--back card-side--${selectedOption || 'card-side--orange'}`}
         class:show={showBack}
         bind:this={cardBack}
     >
@@ -202,5 +209,47 @@
     .size-8 {
         width: 47.5%;
         height: 47.5%;
+    }
+
+    .card--artiest .card-side--front,
+    .card--artiest .card-side--back {
+        box-shadow: 0px 0px 50px 0px var(--color-artiest);
+    }
+    .card--jaartal-exact .card-side--front,
+    .card--jaartal-exact .card-side--back {
+        box-shadow: 0px 0px 50px 0px var(--color-jaartal-exact);
+    }
+    .card--jaartal-ongeveer .card-side--front,
+    .card--jaartal-ongeveer .card-side--back {
+        box-shadow: 0px 0px 50px 0px var(--color-jaartal-ongeveer);
+    }
+    .card--titel .card-side--front,
+    .card--titel .card-side--back {
+        box-shadow: 0px 0px 50px 0px var(--color-titel);
+    }
+    .card--decennium .card-side--front,
+    .card--decennium .card-side--back {
+        box-shadow: 0px 0px 50px 0px var(--color-decennium);
+    }
+
+    .card-side--jaartal-exact {
+        background-color: var(--bg-jaartal-exact);
+        background: var(--gradient-jaartal-exact);
+    }
+    .card-side--titel {
+        background-color: var(--bg-titel);
+        background: var(--gradient-titel);
+    }
+    .card-side--artiest {
+        background-color: var(--bg-artiest);
+        background: var(--gradient-artiest);
+    }
+    .card-side--decennium {
+        background-color: var(--bg-decennium);
+        background: var(--gradient-decennium);
+    }
+    .card-side--jaartal-ongeveer {
+        background-color: var(--bg-jaartal-ongeveer);
+        background: var(--gradient-jaartal-ongeveer);
     }
 </style>

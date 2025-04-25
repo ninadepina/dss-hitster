@@ -72,6 +72,7 @@
                 title={songs[currentCard]?.title}
                 year={songs[currentCard]?.year}
                 link={songs[currentCard]?.link}
+                option={songs[currentCard]?.option}
                 resetFlip={resetFlipTrigger}
             />
         </div>
@@ -107,6 +108,7 @@
     }
 
     button.action {
+        color: var(--color-white);
         background-color: transparent;
         border: none;
         text-decoration: underline;
@@ -114,6 +116,7 @@
         text-decoration-thickness: 1px;
     }
     span.action {
+        color: var(--color-white);
         text-align: right;
     }
 

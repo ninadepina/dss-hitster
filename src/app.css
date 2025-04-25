@@ -21,10 +21,40 @@
     --color-black: #131313;
     --color-navy: #05161c;
 
+    --color-titel: #2bed4c;
+    --bg-titel: #3bc146;
+    --gradient-titel: linear-gradient(180deg, #3bc146 16.35%, #39bb5e 100%);
+
+    --color-artiest: #eae92e;
+    --bg-artiest: #f6a230;
+    --gradient-artiest: linear-gradient(180deg, #f6a230 0%, #fac13e 100%);
+
+    --color-decennium: #a025f1;
+    --bg-decennium: #9a5cdd;
+    --gradient-decennium: linear-gradient(0deg, #764fd0 0%, #9a5cdd 100%);
+
+    --color-jaartal-exact: #fe259b;
+    --bg-jaartal-exact: #f45695;
+    --gradient-jaartal-exact: linear-gradient(180deg, #f649b1 0%, #f45695 100%);
+
+    --color-jaartal-ongeveer: #2bbdff;
+    --bg-jaartal-ongeveer: #418acf;
+    --gradient-jaartal-ongeveer: linear-gradient(
+        270deg,
+        #418acf 0%,
+        #5ea8f6 100%
+    );
+
     --font-color: var(--color-black);
     --font-size: 1.25rem;
     --font-size-large: 5rem;
 }
+
+html,
+body {
+    background-color: var(--color-black);
+}
+
 /* prettier-ignore */
 h1, h2, h3, h4, h5, h6, p, span, button, a, input {
     font-size: var(--font-size);
