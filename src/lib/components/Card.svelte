@@ -9,11 +9,9 @@
 
     $: if (resetFlip) {
         isFlipped = false;
-        showBack = false;
     }
 
     let isFlipped = false;
-    let showBack = false;
     let cardBack;
     let selectedOption;
     // prettier-ignore
@@ -26,16 +24,13 @@
     $: spotifyUrlImg = `https://scannables.scdn.co/uri/plain/jpeg/ffffff/black/640/spotify:track:${trackId}`;
 
     const onTransitionEnd = () => {
-        showBack = false;
         cardBack.removeEventListener('transitionend', onTransitionEnd);
     };
 
     const flipCard = () => {
         isFlipped = !isFlipped;
 
-        if (isFlipped) {
-            showBack = true;
-        } else if (cardBack) {
+        if (cardBack) {
             cardBack.addEventListener('transitionend', onTransitionEnd);
         }
     };
@@ -65,8 +60,10 @@
     </article>
 
     <article
-        class={`card-side card-side--back card-side--${selectedOption || 'card-side--orange'}`}
-        class:show={showBack}
+        class={`card-side card-side--back card-side--${
+            selectedOption || 'card-side--orange'
+        }`}
+        class:show={isFlipped}
         bind:this={cardBack}
     >
         <p class="song-artist">{artist}</p>
