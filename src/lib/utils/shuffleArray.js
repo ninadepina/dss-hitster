@@ -1,28 +1,43 @@
 export const shuffleArray = (array) => {
-    let arr = [...array];
-    let lastOption = null;
-    let optionCounts = {};
+    const arr = [...array];
+    let result = [];
 
-    const getValidIndex = () => {
-        const validIndexes = arr.filter((song, index) => {
-            return song.option !== lastOption && (optionCounts[song.option] < 2);
-        });
+    while (arr.length > 0) {
+        let group = [];
+        let groupOptionCounts = {};
 
-        if (validIndexes.length === 0) return null;
+        // find out which options are in this group
+        const optionsInGroup = new Set(arr.map(song => song.option));
 
-        return validIndexes[Math.floor(Math.random() * validIndexes.length)];
-    };
+        for (let i = 0; i < 8 && arr.length > 0; i++) {
+            const validIndexes = arr
+                .map((song, index) => ({ song, index }))
+                .filter(({ song }) => {
+                    const count = groupOptionCounts[song.option] || 0;
+                    return count < 2;
+                });
 
-    for (let i = 0; i < arr.length; i++) {
-        const validIndex = getValidIndex();
-        if (validIndex === null) break;
+            if (validIndexes.length === 0) {
+                break; // no valid songs left for this group
+            }
 
-        const song = arr[validIndex];
-        lastOption = song.option;
+            // prioritize options that haven't appeared yet
+            const missingOptions = [...optionsInGroup].filter(opt => !(opt in groupOptionCounts));
+            const prioritizedIndexes = validIndexes.filter(({ song }) =>
+                missingOptions.includes(song.option)
+            );
 
-        optionCounts[song.option] = (optionCounts[song.option] || 0) + 1;
+            let pickFrom = prioritizedIndexes.length > 0 ? prioritizedIndexes : validIndexes;
+            const randomPick = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+            const { song, index } = randomPick;
 
-        [arr[i], arr[validIndex]] = [arr[validIndex], arr[i]];
+            group.push(song);
+            groupOptionCounts[song.option] = (groupOptionCounts[song.option] || 0) + 1;
+            arr.splice(index, 1);
+        }
+
+        result = result.concat(group);
     }
-    return arr;
+
+    return result;
 };
