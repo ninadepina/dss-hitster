@@ -772,7 +772,7 @@ export const songs = [
         artist: "Justin Timberlake",
         year: "2013",
         person: "Rachel",
-        option: "titel",
+        option: "jaartal-ongeveer",
         link: "https://open.spotify.com/track/4rHZZAmHpZrA3iH5zx8frV?si=e9f26ac4d46b4d5e"
     },
     {
@@ -868,7 +868,7 @@ export const songs = [
         artist: "K'NAAN",
         year: "2010",
         person: "Bente",
-        option: "decennium",
+        option: "jaartal-ongeveer",
         link: "https://open.spotify.com/track/0zREtnLmVnt8KUJZZbSdla?si=cd2c08ba4b6e4d98"
     },
     {
