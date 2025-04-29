@@ -75,7 +75,6 @@
         height: 20rem;
         aspect-ratio: 1/1;
         perspective: 150rem;
-        margin-inline: auto;
         cursor: pointer;
     }
 
@@ -102,7 +101,7 @@
         justify-content: space-between;
         align-items: center;
         padding: 2rem;
-        background-color: green;
+        background-color: var(--color-white);
     }
 
     .card.rotate .card-side--front {

@@ -1,5 +1,6 @@
 <script>
     import { onMount } from 'svelte';
+    import { fade } from 'svelte/transition';
     import Card from '$lib/components/Card.svelte';
 
     let songs = [];
@@ -68,7 +69,23 @@
         </div>
 
         <div class="card-wrapper">
+            {#key songs[currentCard].option}
+                <img
+                    class="img--option"
+                    src={`/${songs[currentCard].option}.png`}
+                    alt={songs[currentCard].option}
+                    in:fade={{ duration: 300 }}
+                />
+            {/key}
             <Card {...songs[currentCard]} resetFlip={resetFlipTrigger} />
+            {#key songs[currentCard].option}
+                <img
+                    class="img--option"
+                    src={`/${songs[currentCard].option}.png`}
+                    alt={songs[currentCard].option}
+                    in:fade={{ duration: 300 }}
+                />
+            {/key}
         </div>
 
         <div class="action-wrapper action-wrapper--bottom">
@@ -97,6 +114,15 @@
         width: 100%;
         padding-bottom: 2.75rem;
         user-select: none;
+    }
+
+    .card-wrapper {
+        width: 100%;
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 15vw;
     }
 
     .action-wrapper {
@@ -207,8 +233,13 @@
         transform: rotate(-45deg);
     }
 
-    .card-wrapper {
-        justify-items: center;
-        align-content: center;
+    .img--option {
+        width: 10rem;
+        height: auto;
+    }
+    @media (max-width: 1159px) {
+        .img--option {
+            display: none;
+        }
     }
 </style>
