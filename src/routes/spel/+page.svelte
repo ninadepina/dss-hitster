@@ -7,6 +7,7 @@
     let amountOfCards = 0;
     let resetFlipTrigger = false;
     let dataLoaded = false;
+    let cardLocked = false;
 
     onMount(() => {
         const gameStarted = localStorage.getItem('gameStarted');
@@ -29,32 +30,30 @@
         });
     };
 
-    const nextCard = () => {
-        if (currentCard < amountOfCards - 1) {
+    const updateCard = (direction) => {
+        if (cardLocked) return;
+
+        const isNext = direction === 'next';
+        const isPrev = direction === 'prev';
+
+        if (
+            (isNext && currentCard < amountOfCards - 1) ||
+            (isPrev && currentCard > 0)
+        ) {
+            cardLocked = true;
             triggerReset();
 
             setTimeout(() => {
-                currentCard++;
+                currentCard += isNext ? 1 : -1;
                 localStorage.setItem('currentCard', currentCard);
-            }, 250);
-        }
-    };
-
-    const prevCard = () => {
-        if (currentCard > 0) {
-            triggerReset();
-
-            setTimeout(() => {
-                currentCard--;
-                localStorage.setItem('currentCard', currentCard);
+                cardLocked = false;
             }, 250);
         }
     };
 
     const endGame = () => {
         localStorage.setItem('gameStarted', 'false');
-        localStorage.removeItem('songs');
-        localStorage.removeItem('currentCard');
+        ['songs', 'currentCard'].forEach((key) => localStorage.removeItem(key));
         window.location.href = '/';
     };
 </script>
@@ -69,27 +68,20 @@
         </div>
 
         <div class="card-wrapper">
-            <Card
-                artist={songs[currentCard]?.artist}
-                title={songs[currentCard]?.title}
-                year={songs[currentCard]?.year}
-                link={songs[currentCard]?.link}
-                option={songs[currentCard]?.option}
-                resetFlip={resetFlipTrigger}
-            />
+            <Card {...songs[currentCard]} resetFlip={resetFlipTrigger} />
         </div>
 
         <div class="action-wrapper action-wrapper--bottom">
             <button
                 class="action action--chevron action--prev"
-                on:click={prevCard}
+                on:click={() => updateCard('prev')}
                 disabled={currentCard === 0}
             >
                 <span class="chevron chevron--left" />
             </button>
             <button
                 class="action action--chevron action--next"
-                on:click={nextCard}
+                on:click={() => updateCard('next')}
                 disabled={currentCard === amountOfCards - 1}
             >
                 <span class="chevron chevron--right" />

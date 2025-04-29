@@ -1,5 +1,6 @@
 <script>
     import { getSpotifyCode } from '$lib/utils/getSpotifyCode';
+    
     export let artist;
     export let title;
     export let year;
@@ -46,14 +47,9 @@
 >
     <article class="card-side card-side--front">
         <div class="circle-stack">
-            <div class="circle circle--pink size-1" />
-            <div class="circle circle--blue size-2" />
-            <div class="circle circle--yellow size-3" />
-            <div class="circle circle--pink size-4" />
-            <div class="circle circle--purple size-5" />
-            <div class="circle circle--orange size-6" />
-            <div class="circle circle--blue size-7" />
-            <div class="circle circle--yellow size-8" />
+            {#each ['pink', 'blue', 'yellow', 'pink', 'purple', 'orange', 'blue', 'yellow'] as color, i}
+                <div class={`circle circle--${color} size-${i + 1}`} />
+            {/each}
         </div>
 
         <img class="card-image" src={spotifyUrlImg} alt="Spotify code" />
