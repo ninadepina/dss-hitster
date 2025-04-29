@@ -61,8 +61,10 @@
 
 {#if dataLoaded}
     <div class="container--spel">
-        <div class="action-wrapper">
-            <button class="action" on:click={endGame}>beëindigen</button>
+        <div class="action-wrapper action-wrapper--top">
+            <button class="action action--close" on:click={endGame}>
+                <span /><span />
+            </button>
             <span class="action">{currentCard + 1} / {amountOfCards}</span>
         </div>
 
@@ -77,17 +79,21 @@
             />
         </div>
 
-        <div class="action-wrapper">
+        <div class="action-wrapper action-wrapper--bottom">
             <button
-                class="action"
+                class="action action--chevron action--prev"
                 on:click={prevCard}
-                disabled={currentCard === 0}>vorige</button
+                disabled={currentCard === 0}
             >
+                <span class="chevron chevron--left" />
+            </button>
             <button
-                class="action"
+                class="action action--chevron action--next"
                 on:click={nextCard}
-                disabled={currentCard === amountOfCards - 1}>volgende</button
+                disabled={currentCard === amountOfCards - 1}
             >
+                <span class="chevron chevron--right" />
+            </button>
         </div>
     </div>
 {/if}
@@ -103,8 +109,14 @@
 
     .action-wrapper {
         display: flex;
-        justify-content: space-between;
         width: 100%;
+    }
+    .action-wrapper--top {
+        justify-content: space-between;
+    }
+    .action-wrapper--bottom {
+        justify-content: center;
+        gap: 1rem;
     }
 
     button.action {
@@ -118,6 +130,89 @@
     span.action {
         color: var(--color-white);
         text-align: right;
+    }
+
+    .action--close {
+        position: relative;
+        width: 2rem;
+        height: 2rem;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        overflow: visible;
+        margin-left: 0.5rem;
+        opacity: 0.3;
+        transition: opacity 0.3s ease-in-out;
+    }
+    .action--close::before {
+        content: '';
+        position: absolute;
+        top: -1rem;
+        left: -1rem;
+        right: -1rem;
+        bottom: -1rem;
+    }
+    .action--close:hover {
+        opacity: 1;
+    }
+
+    .action--close > span {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 1rem;
+        height: 2px;
+        background-color: var(--color-white);
+        transform: translate(-50%, -50%);
+    }
+    .action--close > span:first-of-type {
+        transform: translate(-50%, -50%) rotate(45deg);
+    }
+    .action--close > span:last-of-type {
+        transform: translate(-50%, -50%) rotate(-45deg);
+    }
+
+    .action--chevron {
+        position: relative;
+        width: 2rem;
+        height: 2rem;
+        opacity: 0.3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.3s ease-in-out;
+        overflow: visible;
+    }
+    .action--chevron::before {
+        content: '';
+        position: absolute;
+        top: -0.6rem;
+        left: -0.6rem;
+        right: -0.6rem;
+        bottom: -0.6rem;
+    }
+
+    .action--chevron:disabled {
+        opacity: 0.1;
+        pointer-events: none;
+    }
+    .action--chevron:hover {
+        opacity: 1;
+    }
+
+    .chevron {
+        display: block;
+        width: 0.6rem;
+        height: 0.6rem;
+        border-right: 2px solid var(--color-white);
+        border-bottom: 2px solid var(--color-white);
+    }
+
+    .chevron--left {
+        transform: rotate(135deg);
+    }
+    .chevron--right {
+        transform: rotate(-45deg);
     }
 
     .card-wrapper {
