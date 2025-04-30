@@ -1,4 +1,5 @@
 <script>
+    import { onMount, onDestroy, createEventDispatcher } from 'svelte';
     import { getSpotifyCode } from '$lib/utils/getSpotifyCode';
 
     export let artist;
@@ -28,15 +29,15 @@
         cardBack.removeEventListener('transitionend', onTransitionEnd);
     };
 
+    const dispatch = createEventDispatcher();
+
     const flipCard = () => {
         isFlipped = !isFlipped;
-
+        dispatch('flip', { flipped: isFlipped });
         if (cardBack) {
             cardBack.addEventListener('transitionend', onTransitionEnd);
         }
     };
-
-    import { onMount, onDestroy } from 'svelte';
 
     const handleGlobalKeyDown = (e) => {
         if (e.code === 'Space') {
