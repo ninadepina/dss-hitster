@@ -1,6 +1,6 @@
 <script>
     import '../app.css';
-    import Header from '$lib/header.svelte';
+    // import Header from '$lib/header.svelte';
     import { page } from '$app/stores';
 
     $: currentPath = $page.url.pathname;
@@ -12,9 +12,9 @@
     <title>DSS Hitster</title>
 </svelte:head>
 
-{#if !$page.url.pathname.includes('/spel')}
+<!-- {#if !$page.url.pathname.includes('/spel')}
     <Header />
-{/if}
+{/if} -->
 
 <main class:navy={isHome} class:black={isGame}>
     <slot />

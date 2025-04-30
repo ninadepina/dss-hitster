@@ -22,6 +22,20 @@
         currentCard = isNaN(storedCard) || storedCard < 0 ? 0 : storedCard;
         amountOfCards = songs.length;
         dataLoaded = true;
+
+        const handleKeydown = (e) => {
+            if (e.key === 'ArrowRight') {
+                updateCard('next');
+            } else if (e.key === 'ArrowLeft') {
+                updateCard('prev');
+            }
+        };
+
+        window.addEventListener('keydown', handleKeydown);
+
+        return () => {
+            window.removeEventListener('keydown', handleKeydown);
+        };
     });
 
     const triggerReset = () => {

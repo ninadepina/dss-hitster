@@ -1,6 +1,6 @@
 <script>
     import { getSpotifyCode } from '$lib/utils/getSpotifyCode';
-    
+
     export let artist;
     export let title;
     export let year;
@@ -35,6 +35,23 @@
             cardBack.addEventListener('transitionend', onTransitionEnd);
         }
     };
+
+    import { onMount, onDestroy } from 'svelte';
+
+    const handleGlobalKeyDown = (e) => {
+        if (e.code === 'Space') {
+            e.preventDefault();
+            flipCard();
+        }
+    };
+
+    onMount(() => {
+        window.addEventListener('keydown', handleGlobalKeyDown);
+    });
+
+    onDestroy(() => {
+        window.removeEventListener('keydown', handleGlobalKeyDown);
+    });
 </script>
 
 <section
@@ -70,6 +87,7 @@
 
 <style>
     .card {
+        all: unset;
         position: relative;
         width: 20rem;
         height: 20rem;

@@ -244,7 +244,7 @@ export const songs = [
         artist: "Red Hot Chili Peppers",
         year: "2006",
         person: "Nienke",
-        option: "random",
+        option: "jaartal-ongeveer",
         link: "https://open.spotify.com/track/2aibwv5hGXSgw7Yru8IYTO?si=9663674c65b04ebf"
     },
     {
