@@ -10,6 +10,8 @@
     let dataLoaded = false;
     let cardLocked = false;
     let cardFlipped = false;
+    let images = [];
+    const options = ['artiest', 'titel', 'decennium', 'jaartal-ongeveer', 'jaartal-exact'];
 
     onMount(() => {
         const gameStarted = localStorage.getItem('gameStarted');
@@ -17,6 +19,13 @@
             window.location.href = '/';
             return;
         }
+
+        // preload all images for each option
+        options.forEach((option) => {
+            const image = new Image();
+            image.src = `/${option}.png`;
+            images.push(image);
+        });
 
         songs = JSON.parse(localStorage.getItem('songs') || '[]');
         const storedCard = parseInt(localStorage.getItem('currentCard'));
