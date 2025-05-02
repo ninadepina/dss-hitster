@@ -1,9 +1,10 @@
 <script>
     import { onMount } from 'svelte';
     import { songs as songArray } from '$lib/data/songs';
+    import { options } from '$lib/data/options';
     import { shuffleArray } from '$lib/utils/shuffleArray';
+    import { getRandomOption } from '$lib/utils/getRandomOption';
 
-    let startGameBtn;
     let resumeAvailable = false;
 
     const songs = songArray.filter((song) =>
@@ -11,11 +12,14 @@
     );
 
     const startGame = () => {
-        localStorage.setItem('gameStarted', 'true');
+        const randomizedSongs = songs.map((song) => ({
+            ...song,
+            option: getRandomOption(options)
+        }));
 
-        const shuffledSongs = shuffleArray(songs);
+        const shuffledSongs = shuffleArray(randomizedSongs);
         localStorage.setItem('songs', JSON.stringify(shuffledSongs));
-
+        localStorage.setItem('gameStarted', 'true');
         localStorage.setItem('currentCard', '0');
 
         window.location.href = '/spel';
@@ -28,9 +32,6 @@
 
     onMount(() => {
         resumeAvailable = !!localStorage.getItem('songs');
-
-        startGameBtn.addEventListener('click', startGame);
-        return () => startGameBtn.removeEventListener('click', startGame);
     });
 </script>
 
@@ -45,7 +46,7 @@
         {#if resumeAvailable}
             <button on:click={resumeGame}>Spel hervatten</button>
         {/if}
-        <button bind:this={startGameBtn}>Spel starten</button>
+        <button on:click={startGame}>Spel starten</button>
     </div>
 </div>
 

@@ -1,0 +1,1 @@
+export const options = ['artiest', 'titel', 'decennium', 'jaartal-ongeveer', 'jaartal-exact'];

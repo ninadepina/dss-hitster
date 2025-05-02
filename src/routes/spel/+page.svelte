@@ -1,6 +1,7 @@
 <script>
     import { onMount } from 'svelte';
     import { fade, fly } from 'svelte/transition';
+    import { options } from '$lib/data/options';
     import Card from '$lib/components/Card.svelte';
 
     let songs = [];
@@ -11,7 +12,6 @@
     let cardLocked = false;
     let cardFlipped = false;
     let images = [];
-    const options = ['artiest', 'titel', 'decennium', 'jaartal-ongeveer', 'jaartal-exact'];
 
     onMount(() => {
         const gameStarted = localStorage.getItem('gameStarted');
