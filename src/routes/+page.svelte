@@ -1,11 +1,15 @@
 <script>
-    import { onMount } from 'svelte';
+    import { browser } from '$app/environment';
     import { songs as songArray } from '$lib/data/songs';
     import { options } from '$lib/data/options';
     import { shuffleArray } from '$lib/utils/shuffleArray';
     import { getRandomOption } from '$lib/utils/getRandomOption';
 
     let resumeAvailable = false;
+
+    if (browser) {
+        resumeAvailable = !!localStorage.getItem('songs');
+    }
 
     const songs = songArray.filter((song) =>
         Object.values(song).every((value) => value !== '')
@@ -29,10 +33,6 @@
         localStorage.setItem('gameStarted', 'true');
         window.location.href = '/spel';
     };
-
-    onMount(() => {
-        resumeAvailable = !!localStorage.getItem('songs');
-    });
 </script>
 
 <div class="container--home">
