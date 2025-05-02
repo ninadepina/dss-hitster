@@ -79,7 +79,6 @@
 
     const endGame = () => {
         localStorage.setItem('gameStarted', 'false');
-        ['songs', 'currentCard'].forEach((key) => localStorage.removeItem(key));
         window.location.href = '/';
     };
 </script>
