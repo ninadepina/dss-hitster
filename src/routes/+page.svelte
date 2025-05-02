@@ -103,4 +103,9 @@
             margin-block: 3rem;
         }
     }
+    @media (max-width: 370px) {
+        .button-container {
+            flex-direction: column;
+        }
+    }
 </style>
